@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class FinalRope : MonoBehaviour
 {
@@ -11,11 +12,14 @@ public class FinalRope : MonoBehaviour
     Player2_5D playerScript;
     bool attached = false;
     float lowestY; //El punto y donde finaliza el nivel
+    
+    
 
     void Start()
     {
         cam = Camera.main;
         lowestY = transform.position.y - pullDist;
+
     }
 
     void OnTriggerStay(Collider obj)
@@ -66,6 +70,18 @@ public class FinalRope : MonoBehaviour
     {
         attached = false;
         Debug.Log("Nivel terminado");
+
+        //Crea una referencia de la escena actual 
+    	Scene currentScene = SceneManager.GetActiveScene ();
+        // Obtiene el nombre de dicha escena.
+		string sceneName = currentScene.name;
+
+        if(sceneName == "Level 0")
+        {
+            SceneManager.LoadScene("Level 1");
+            Debug.Log("Nivel 0 terminado, pasa al Nivel 1");
+        }
+        
 
     }
 }
