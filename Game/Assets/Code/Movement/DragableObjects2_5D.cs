@@ -15,11 +15,14 @@ public class DragableObjects2_5D : MonoBehaviour
     public float inputBuffer = 0.1f; // tiempo hasta que se pare de arrastrar
     public float dragForce = 15.0f; // Fuerza del arrastre
     public float minDistanceToMouse = 0.03f; // Minima distancia para detectar el movimieto
+    public PhysicsMaterial dragMaterial; // Material usado por los objetos cuando se arrastran
 
     float time;
     Camera cam; // Camara usada para calcular pos del mouse
     public bool isActiv = false; // true si se esta arrastrando algo 
     Rigidbody rb;
+    Collider coll;
+    PhysicsMaterial oldMaterial;
 
     void Start()
     {
@@ -32,13 +35,16 @@ public class DragableObjects2_5D : MonoBehaviour
 
     void Update()
     {
-	if(isActiv == false){
+	if(!isActiv){
 		rb = GetObject();
 	}
 	// Detección del input del ratón
         if(rb != null && Mouse.current.leftButton.isPressed){
 		if(!isActiv){
+			oldMaterial = coll.material;
+			coll.material = dragMaterial;
 			isActiv = true;
+
 		}
 		time = inputBuffer;
 	} 
@@ -47,6 +53,7 @@ public class DragableObjects2_5D : MonoBehaviour
 		time = time - Time.deltaTime;
 	} else if (isActiv) {
 		isActiv = false;
+		coll.material = oldMaterial;
 		rb = null;
 	}
     }
@@ -64,17 +71,22 @@ public class DragableObjects2_5D : MonoBehaviour
 		float distance_to_screen = cam.WorldToScreenPoint(rb.position).z;
 		Vector3 pclick = cam.ScreenToWorldPoint( new Vector3(mousePosition.x, mousePosition.y, distance_to_screen));
 		Vector3 direction = pclick - rb.position;
-		float distanceToMouse = new Vector3(direction.x,0,direction.z).magnitude;
-		direction.Normalize();
+		float distanceToMouse = new Vector3(direction.x,direction.y,0).magnitude;
 		
 		if(distanceToMouse>=minDistanceToMouse){
 			// Corrige la dirección si lo puedes levantar
 			if(dragForce>=9.81f*rb.mass){
+				direction.Normalize();
 				rb.AddForce(9.81f *rb.mass* Vector3.up);
 				rb.AddForce((dragForce-9.81f*rb.mass)*direction,ForceMode.Force);
 			}
 			// Mueve directamente hacia el mouse sin corregir por gravar
 			else {
+				if(direction.y>0){
+				//	direction = new Vector3(direction.x,0,0);
+				}
+				Debug.Log(direction);
+				direction.Normalize();
 				rb.AddForce(dragForce*direction,ForceMode.Force);
 			}
 			//decelera el objeto antes de que llegue al raton
@@ -94,8 +106,10 @@ public class DragableObjects2_5D : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             Rigidbody rb = hit.collider.GetComponent<Rigidbody>();
+
             if (rb != null && hit.collider.tag == "Drag")
             {
+		coll = hit.collider;
                 return rb;
             }
         }
