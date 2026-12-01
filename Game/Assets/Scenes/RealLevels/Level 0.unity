@@ -305,6 +305,7 @@ MonoBehaviour:
   inputBuffer: 0.1
   dragForce: 9.8
   minDistanceToMouse: 0.03
+  dragMaterial: {fileID: 13400000, guid: 73241e242ad50738f8f05aa48fecd4f4, type: 2}
   isActiv: 0
 --- !u!1001 &147691973
 PrefabInstance:
@@ -325,6 +326,10 @@ PrefabInstance:
     - target: {fileID: 3270749957419727241, guid: 745619924610cbe408be7946b28ac529, type: 3}
       propertyPath: m_Name
       value: Draggable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5811197519385178460, guid: 745619924610cbe408be7946b28ac529, type: 3}
+      propertyPath: m_Material
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7152398377037836102, guid: 745619924610cbe408be7946b28ac529, type: 3}
       propertyPath: m_LocalScale.x
