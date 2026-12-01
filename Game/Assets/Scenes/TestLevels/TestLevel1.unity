@@ -467,6 +467,10 @@ PrefabInstance:
       propertyPath: m_Mass
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2968686224629973407, guid: 745619924610cbe408be7946b28ac529, type: 3}
+      propertyPath: m_Constraints
+      value: 58
+      objectReference: {fileID: 0}
     - target: {fileID: 3270749957419727241, guid: 745619924610cbe408be7946b28ac529, type: 3}
       propertyPath: m_Name
       value: Draggable (1)
@@ -485,7 +489,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7152398377037836102, guid: 745619924610cbe408be7946b28ac529, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.89
+      value: -7.13
       objectReference: {fileID: 0}
     - target: {fileID: 7152398377037836102, guid: 745619924610cbe408be7946b28ac529, type: 3}
       propertyPath: m_LocalPosition.y
