@@ -158,18 +158,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player2_5D
   maxSpeed: 10
   groundAcceleration: 15
-  groundDeceleration: 40
-  airAcceleration: 4
-  airDeceleration: 0
-  jumpSpeed: 9
+  groundDeceleration: 20
+  airAcceleration: 10
+  airDeceleration: 20
+  jumpSpeed: 7
   jumpCutMultiplier: 0.5
   coyoteTime: 0.15
   jumpBufferTime: 0.25
   gravity: 9.8
   fallGravityMultiplier: 2.5
   maxFallSpeed: 25
+  apexThreshold: 2.5
+  apexGravityMultiplier: 2
   groundedGraceTime: 0.05
   noFrictionMaterial: {fileID: 0}
+  isGrounded: 0
 --- !u!65 &4491235856541384749
 BoxCollider:
   m_ObjectHideFlags: 0

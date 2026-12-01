@@ -1225,22 +1225,6 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
-      propertyPath: jumpSpeed
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
-      propertyPath: airAcceleration
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
-      propertyPath: airDeceleration
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
-      propertyPath: groundDeceleration
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 8312488685353383444, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
