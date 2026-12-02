@@ -29,26 +29,21 @@ public class PushDownButton : MonoBehaviour
             visual.localPosition, objetivo, velocidad * Time.deltaTime);
     }
 
-    private bool EsValido(Collision col)
+    private bool EsValido(Collider other)
     {
-        if (tagActivador != "" && !col.collider.CompareTag(tagActivador)) return false;
+        if (other.isTrigger) return false;
+        if (tagActivador != "" && !other.CompareTag(tagActivador)) return false;
+        return true;
+    }
 
-        // Solo cuenta si el objeto está ENCIMA (la normal del contacto apunta hacia arriba)
-        foreach (ContactPoint contacto in col.contacts)
-        {
-            if (contacto.normal.y < -0.5f) return true;   // normal desde el punto de vista del botón
+    void OnTriggerEnter(Collider other) { 
+        if (EsValido(other)){
+            objetosEncima++; 
+         }
+    }
+    void OnTriggerExit(Collider other)  { 
+        if (EsValido(other)){
+         objetosEncima = Mathf.Max(0, objetosEncima - 1); 
         }
-        return false;
-    }
-
-    void OnCollisionEnter(Collision other)
-    {
-        if (EsValido(other)) objetosEncima++;
-    }
-
-    void OnCollisionExit(Collision col)
-    {
-        if (tagActivador != "" && !col.collider.CompareTag(tagActivador)) return;
-        objetosEncima = Mathf.Max(0, objetosEncima - 1);
     }
 }

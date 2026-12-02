@@ -9,6 +9,7 @@ TagManager:
   - AltDrag
   - Drawer
   - DrawerBox
+  - UpDown
   layers:
   - Default
   - TransparentFX
