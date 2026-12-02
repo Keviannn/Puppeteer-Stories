@@ -303,7 +303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::DragableObjects2_5D
   inputBuffer: 0.1
-  dragForce: 20
+  dragForce: 9.8
   minDistanceToMouse: 0.03
   dragMaterial: {fileID: 13400000, guid: 73241e242ad50738f8f05aa48fecd4f4, type: 2}
   isActiv: 0

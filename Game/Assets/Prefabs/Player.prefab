@@ -161,7 +161,7 @@ MonoBehaviour:
   groundDeceleration: 20
   airAcceleration: 10
   airDeceleration: 20
-  jumpSpeed: 7
+  jumpSpeed: 9
   jumpCutMultiplier: 0.5
   coyoteTime: 0.15
   jumpBufferTime: 0.25
