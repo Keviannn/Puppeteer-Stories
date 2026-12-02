@@ -885,7 +885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6349112672074081321, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8146228275431572646, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1634,7 +1634,11 @@ PrefabInstance:
       objectReference: {fileID: 300675446}
     - target: {fileID: 5104135916157632045, guid: c855cb2babb1d7c45947ea0d5015739c, type: 3}
       propertyPath: duracion
-      value: 1.5
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104135916157632045, guid: c855cb2babb1d7c45947ea0d5015739c, type: 3}
+      propertyPath: ejeGiro.y
+      value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1767,11 +1771,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8146228275431572646, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.49
+      value: 15.88
       objectReference: {fileID: 0}
     - target: {fileID: 8146228275431572646, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.4000001
+      value: -0.36
       objectReference: {fileID: 0}
     - target: {fileID: 8146228275431572646, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_LocalPosition.z
