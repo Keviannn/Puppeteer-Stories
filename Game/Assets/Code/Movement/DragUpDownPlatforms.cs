@@ -91,7 +91,7 @@ public class DragUpDownPlatforms : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             Rigidbody body = hit.collider.GetComponent<Rigidbody>();
-            if (body != null && hit.collider.CompareTag("Drawer"))
+            if (body != null && hit.collider.CompareTag("UpDown"))
                 return body;
         }
         return null;
