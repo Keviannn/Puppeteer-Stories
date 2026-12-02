@@ -303,7 +303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::DragableObjects2_5D
   inputBuffer: 0.1
-  dragForce: 20
+  dragForce: 9.8
   minDistanceToMouse: 0.03
   dragMaterial: {fileID: 13400000, guid: 73241e242ad50738f8f05aa48fecd4f4, type: 2}
   isActiv: 0
@@ -388,6 +388,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 745619924610cbe408be7946b28ac529, type: 3}
+--- !u!114 &300675446 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3551951734783547325, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
+  m_PrefabInstance: {fileID: 1972683869}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7c026a42d0d7c4cab37541b5093805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushDownButton
 --- !u!1 &521869577
 GameObject:
   m_ObjectHideFlags: 0
@@ -871,6 +882,10 @@ PrefabInstance:
     - target: {fileID: 1130461235469860151, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_Name
       value: Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 6349112672074081321, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8146228275431572646, guid: 13cffbe93e1e5934fa78b134ab3c6627, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1609,6 +1624,14 @@ PrefabInstance:
       propertyPath: angulo
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 5104135916157632045, guid: c855cb2babb1d7c45947ea0d5015739c, type: 3}
+      propertyPath: boton1
+      value: 
+      objectReference: {fileID: 1102808415}
+    - target: {fileID: 5104135916157632045, guid: c855cb2babb1d7c45947ea0d5015739c, type: 3}
+      propertyPath: boton2
+      value: 
+      objectReference: {fileID: 300675446}
     - target: {fileID: 5104135916157632045, guid: c855cb2babb1d7c45947ea0d5015739c, type: 3}
       propertyPath: duracion
       value: 1.5
