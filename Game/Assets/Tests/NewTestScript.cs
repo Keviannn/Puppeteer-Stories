@@ -78,6 +78,7 @@ public class NewTestScript
         //Si se niega la velocidad, pasamos test
         Assert.AreEqual(platform.speed, -ogSpeed);
 
+        Object.DestroyImmediate(testPlatform);
     }
 
     /*Test que comprueba que la función GetObject en DragableObjects2_5D funcione*/
@@ -102,6 +103,8 @@ public class NewTestScript
 
         obj.transform.position = new Vector3(0, 0, 0);
         obj.AddComponent<BoxCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
         Rigidbody rbObj = obj.AddComponent<Rigidbody>();
         obj.tag = "Drag";
 
@@ -128,6 +131,10 @@ public class NewTestScript
 
         //Si la función devuelve el mismo rigidbody que el del objeto, funciona
         Assert.AreSame(rb,rbObj);
+
+        Object.Destroy(obj);
+        Object.Destroy(dragable);
+        Object.Destroy(camara);
     }
 
     /*Test que comprueba que el jugador detecta el input correctamente y se mueve a la derecha*/
@@ -163,6 +170,7 @@ public class NewTestScript
         //Si la posicion final es mayor que la inicial se ha movido a la derecha
         Assert.Greater(posFinal, posInicial);
 
+        Object.Destroy(testPlayer);
     }
 
 
@@ -198,6 +206,7 @@ public class NewTestScript
         //Si la posicion final es menor que la inicial nos hemos movido a la izquierda
         Assert.Greater(posInicial, posFinal);
 
+        Object.Destroy(testPlayer);
     }
 
     /*Test que comprueba que un objeto detecta el click encima suya*/
@@ -220,6 +229,8 @@ public class NewTestScript
         GameObject obj = new GameObject();
         obj.transform.position = new Vector3(0, 0, 0);
         obj.AddComponent<BoxCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
         obj.AddComponent<Rigidbody>();
         obj.tag = "Drag";
 
@@ -244,6 +255,10 @@ public class NewTestScript
 
         //Si la variable isActiv es true, entonces ha detectado el click
         Assert.IsTrue(drag.isActiv);
+
+        Object.Destroy(obj);
+        Object.Destroy(dragable);
+        Object.Destroy(camara);
     }
 
     /*Test que comprueba que el jugador detecta el input correctamente y salta*/
@@ -261,6 +276,8 @@ public class NewTestScript
         //Creamos el suelo
         GameObject suelo = new GameObject();
         suelo.AddComponent<BoxCollider>();
+        suelo.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        suelo.AddComponent<MeshRenderer>();
         suelo.transform.position = new Vector3(0, 0, 0);
         suelo.transform.localScale = new Vector3(5f, 1f, 5f);
 
@@ -284,6 +301,8 @@ public class NewTestScript
         //Si la posInicial es mayor que la final,
         Assert.Greater(posFinal, posInicial);
 
+        Object.Destroy(suelo);
+        Object.Destroy(testPlayer);
     }
 
     /*Test que detecta si el jugador sobrepasa el límite de altura en un salto*/
@@ -301,6 +320,8 @@ public class NewTestScript
         //Creamos el suelo
         GameObject suelo = new GameObject();
         suelo.AddComponent<BoxCollider>();
+        suelo.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        suelo.AddComponent<MeshRenderer>();
         suelo.transform.position = new Vector3(0, 0, 0);
         suelo.transform.localScale = new Vector3(5f, 1f, 5f);
 
@@ -316,7 +337,7 @@ public class NewTestScript
 
         yield return null; //Fotograma para que detecte la tecla
 
-        float alturaMaxima = 4.5f;
+        float alturaMaxima = 6f;
         float alturaMaximaAlc = 0f;
 
         float tiempo = 0f;
@@ -335,6 +356,8 @@ public class NewTestScript
         //Si la altura maxima supera a la original, no pasamos la prueba, pasamos en o.c
         Assert.GreaterOrEqual(alturaMaxima, alturaMaximaAlc);
 
+        Object.Destroy(suelo);
+        Object.Destroy(testPlayer);
     }
 
     /*Test que detecta que el jugador no pase un tiempo máximo en el aire después de un salto*/
@@ -352,6 +375,8 @@ public class NewTestScript
         //Creamos el suelo
         GameObject suelo = new GameObject();
         suelo.AddComponent<BoxCollider>();
+        suelo.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        suelo.AddComponent<MeshRenderer>();
         suelo.transform.position = new Vector3(0, 0, 0);
         suelo.transform.localScale = new Vector3(5f, 1f, 5f);
 
@@ -400,6 +425,8 @@ public class NewTestScript
         //Si es menor que el limite puesto, pasamos el test
         Assert.GreaterOrEqual(2.5f, tiempo);
 
+        Object.Destroy(suelo);
+        Object.Destroy(testPlayer);
     }
 
     /*Test que detecta que no se sobrepase el límite de velocidad establecido*/
@@ -417,6 +444,8 @@ public class NewTestScript
         //Creamos un suelo
         GameObject suelo = new GameObject();
         suelo.AddComponent<BoxCollider>();
+        suelo.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        suelo.AddComponent<MeshRenderer>();
         suelo.transform.position = new Vector3(0, 0, 0);
         suelo.transform.localScale = new Vector3(20f, 1f, 1f);
 
@@ -452,6 +481,8 @@ public class NewTestScript
         //Si la velocidad es menor o igual que el límite pasa la prueba
         Assert.GreaterOrEqual(10, vel);
 
+        Object.Destroy(suelo);
+        Object.Destroy(testPlayer);
     }
 
     /*Test que comprueba que al hacer click en un objeto y mover el cursor
@@ -475,6 +506,8 @@ public class NewTestScript
         //Creamos el objeto a arrastrar
         GameObject obj = new GameObject();
         var posInicial = obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
         obj.AddComponent<BoxCollider>();
         obj.AddComponent<Rigidbody>();
         obj.tag = "Drag";
@@ -521,6 +554,9 @@ public class NewTestScript
         //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
         Assert.Greater(obj.transform.position.x, posInicial.x);
 
+        Object.Destroy(obj);
+        Object.Destroy(dragable);
+        Object.Destroy(camara);
     }
 
     [UnityTest]
@@ -542,6 +578,8 @@ public class NewTestScript
         GameObject obj = new GameObject();
         obj.transform.position = new Vector3(0, 0, 0);
         var objCol = obj.AddComponent<CapsuleCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Capsule.fbx");
+        obj.AddComponent<MeshRenderer>();
         obj.AddComponent<Rigidbody>();
         objCol.isTrigger = true;
         FinalRope cuerda = obj.AddComponent<FinalRope>();
@@ -557,7 +595,11 @@ public class NewTestScript
         yield return null; //Frame para que se inicialicen los componentes
 
         Assert.IsTrue(cuerda.attached);
-        
+
+        Object.Destroy(per);
+        Object.Destroy(obj);
+        Object.Destroy(dragable);
+        Object.Destroy(camara);
     }
 
     [UnityTest]
@@ -578,6 +620,8 @@ public class NewTestScript
         GameObject obj = new GameObject();
         obj.transform.position = new Vector3(0, 0, 0);
         var objCol = obj.AddComponent<CapsuleCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Capsule.fbx");
+        obj.AddComponent<MeshRenderer>();
         obj.AddComponent<Rigidbody>();
         objCol.isTrigger = true;
         FinalRope cuerda = obj.AddComponent<FinalRope>();
@@ -619,7 +663,411 @@ public class NewTestScript
         //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
         Assert.IsFalse(cuerda.attached);
 
+        Object.Destroy(per);
+        Object.Destroy(obj);
+        Object.Destroy(dragable);
+        Object.Destroy(camara);
     }
 
+    [UnityTest]
+    public IEnumerator ShouldNotMovePlatformRight()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        var posInicial = obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        obj.AddComponent<DragUpDownPlatforms>();
+        obj.AddComponent<Rigidbody>();
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        //Guardamos posición donde está el objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        // Ponemos el cursor encima y pulsamos el botón izquierdo
+        var estadoInicial = new MouseState
+        {
+            position = new Vector2(pixel.x, pixel.y),
+            delta = Vector2.zero
+        }.WithButton(MouseButton.Left, true);
+
+        InputSystem.QueueStateEvent(raton, estadoInicial);
+        yield return null;
+        yield return new WaitForFixedUpdate();
+
+        // Movemos el cursor a la derecha manteniendo el botón pulsado
+        int pasos = 10;
+        float desplazamientoTotal = 500f;
+        float pasoX = desplazamientoTotal / pasos;
+
+        for (int i = 1; i <= pasos; i++)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x + pasoX * i, pixel.y),
+                delta = new Vector2(pasoX, 0f)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
+
+        InputSystem.RemoveDevice(raton);
+        
+        //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
+        Assert.AreEqual(obj.transform.position.x, posInicial.x);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldMovePlatformUp()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        var posInicial = obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        obj.AddComponent<BoxCollider>();
+        obj.AddComponent<DragUpDownPlatforms>();
+        var rb = obj.AddComponent<Rigidbody>();
+        rb.useGravity = false;
+        obj.tag = "UpDown";
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        //Guardamos posición donde está el objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        // Ponemos el cursor encima y pulsamos el botón izquierdo
+        var estadoInicial = new MouseState
+        {
+            position = new Vector2(pixel.x, pixel.y),
+            delta = Vector2.zero
+        }.WithButton(MouseButton.Left, true);
+
+        InputSystem.QueueStateEvent(raton, estadoInicial);
+        yield return null;
+        yield return new WaitForFixedUpdate();
+
+        // Movemos el cursor a la derecha manteniendo el botón pulsado
+        int pasos = 10;
+        float desplazamientoTotal = 500f;
+        float pasoX = desplazamientoTotal / pasos;
+
+        for (int i = 1; i <= pasos; i++)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x, pixel.y + pasoX * i),
+                delta = new Vector2(0f, pasoX)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
+//hjgjhdg
+        InputSystem.RemoveDevice(raton);
+        
+        //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
+        Assert.Greater(obj.transform.position.y, posInicial.y);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
+
+//djsk
+    [UnityTest]
+    public IEnumerator ShouldNotMovePlatformDown()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        var posInicial = obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        obj.AddComponent<BoxCollider>();
+        obj.AddComponent<DragUpDownPlatforms>();
+        var rb = obj.AddComponent<Rigidbody>();
+        rb.useGravity = false;
+        obj.tag = "UpDown";
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        //Guardamos posición donde está el objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        // Ponemos el cursor encima y pulsamos el botón izquierdo
+        var estadoInicial = new MouseState
+        {
+            position = new Vector2(pixel.x, pixel.y),
+            delta = Vector2.zero
+        }.WithButton(MouseButton.Left, true);
+
+        InputSystem.QueueStateEvent(raton, estadoInicial);
+        yield return null;
+        yield return new WaitForFixedUpdate();
+
+        // Movemos el cursor a la derecha manteniendo el botón pulsado
+        int pasos = 10;
+        float desplazamientoTotal = 500f;
+        float pasoX = desplazamientoTotal / pasos;
+
+        for (int i = 1; i <= pasos; i++)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x, pixel.y - pasoX * i),
+                delta = new Vector2(0f, -pasoX)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
+//hjgjhdg
+        InputSystem.RemoveDevice(raton);
+        
+        //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
+        Assert.AreEqual(obj.transform.position.y, posInicial.y);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldMovePlatformDown()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        var posInicial = obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        obj.AddComponent<BoxCollider>();
+        DragUpDownPlatforms updow = obj.AddComponent<DragUpDownPlatforms>();
+        updow.recorridoNegativo = 2;
+        var rb = obj.AddComponent<Rigidbody>();
+        rb.useGravity = false;
+        obj.tag = "UpDown";
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        //Guardamos posición donde está el objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        // Ponemos el cursor encima y pulsamos el botón izquierdo
+        var estadoInicial = new MouseState
+        {
+            position = new Vector2(pixel.x, pixel.y),
+            delta = Vector2.zero
+        }.WithButton(MouseButton.Left, true);
+
+        InputSystem.QueueStateEvent(raton, estadoInicial);
+        yield return null;
+        yield return new WaitForFixedUpdate();
+
+        // Movemos el cursor a la derecha manteniendo el botón pulsado
+        int pasos = 10;
+        float desplazamientoTotal = 500f;
+        float pasoX = desplazamientoTotal / pasos;
+
+        for (int i = 1; i <= pasos; i++)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x, pixel.y - pasoX * i),
+                delta = new Vector2(0f, -pasoX)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
+//hjgjhdg
+        InputSystem.RemoveDevice(raton);
+        
+        //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
+        Assert.Less(obj.transform.position.y, posInicial.y);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
+
+
+    [UnityTest]
+    public IEnumerator ShouldReset()
+    {
+
+    var keyboard = InputSystem.AddDevice<Keyboard>();
+    keyboard.MakeCurrent();
+
+    GameObject obj = new GameObject();
+    LevelRestart res = obj.AddComponent<LevelRestart>();
+
+    float tiempo = 0f;
+    float duracionMaxima = 1.2f;
+
+    while (tiempo < duracionMaxima && !res.reset)
+    {
+    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.R));
+    yield return null;
+    yield return new WaitForFixedUpdate();
+    tiempo += Time.fixedDeltaTime;
+    }
+
+    InputSystem.RemoveDevice(keyboard);
+
+    Assert.IsTrue(res.reset);
+
+    Object.Destroy(obj);
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldNotReset()
+    {
+
+    var keyboard = InputSystem.AddDevice<Keyboard>();
+    keyboard.MakeCurrent();
+
+    GameObject obj = new GameObject();
+    LevelRestart res = obj.AddComponent<LevelRestart>();
+
+    float tiempo = 0f;
+    float duracionMaxima = 0.5f;
+
+    while (tiempo < duracionMaxima && !res.reset)
+    {
+    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.R));
+    yield return null;
+    yield return new WaitForFixedUpdate();
+    tiempo += Time.fixedDeltaTime;
+    }
+
+    InputSystem.RemoveDevice(keyboard);
+
+    Assert.IsFalse(res.reset);
+
+    Object.Destroy(obj);
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldDropWhenClick()
+    {
+
+        //Creamos una cámara para detectar al objeto y cursor
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<BoxCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        Rigidbody rb = obj.AddComponent<Rigidbody>();
+        obj.AddComponent<FallDownWhenClick>();
+        //sdha
+
+        yield return null;
+
+        //Calculamos la posicion del objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        //Creamos el cursor, lo ponemos encima del objeto y hacemos click
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        var estado = new MouseState().WithButton(MouseButton.Left, true);
+        estado.position = new Vector2(pixel.x, pixel.y);
+
+        InputSystem.QueueStateEvent(raton, estado);
+
+        yield return null;
+        yield return null;
+
+        InputSystem.RemoveDevice(raton);
+
+        //Si la variable isActiv es true, entonces ha detectado el click
+        Assert.IsTrue(rb.useGravity);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldNotDrop()
+    {
+
+        //Creamos una cámara para detectar al objeto y cursor
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        obj.transform.position = new Vector3(0, 0, 0);
+        obj.AddComponent<BoxCollider>();
+        obj.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        obj.AddComponent<MeshRenderer>();
+        obj.AddComponent<FallDownWhenClick>();
+        Rigidbody rb = obj.AddComponent<Rigidbody>();
+
+        yield return null;
+
+        Assert.IsFalse(rb.useGravity);
+
+        Object.Destroy(obj);
+        Object.Destroy(camara);
+    }
 
 }

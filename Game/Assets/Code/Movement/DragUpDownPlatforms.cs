@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DragUpDownPlatforms : MonoBehaviour
 {
@@ -28,7 +29,7 @@ public class DragUpDownPlatforms : MonoBehaviour
 
     void Update()
     {
-        botonPulsado = Input.GetMouseButton(0);
+        botonPulsado = Mouse.current.leftButton.isPressed;
 
         if (!active)
             rb = GetObject();
@@ -70,7 +71,7 @@ public class DragUpDownPlatforms : MonoBehaviour
 
     float MouseWorldY()
     {
-        Vector3 mouse = Input.mousePosition;
+        Vector3 mouse = Mouse.current.position.ReadValue();
         mouse.z = dragDepth;
         return cam.ScreenToWorldPoint(mouse).y;
     }
@@ -87,7 +88,8 @@ public class DragUpDownPlatforms : MonoBehaviour
 
     Rigidbody GetObject()
     {
-        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+        Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             Rigidbody body = hit.collider.GetComponent<Rigidbody>();

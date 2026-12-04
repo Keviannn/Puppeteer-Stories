@@ -16,6 +16,8 @@ public class LevelRestart : MonoBehaviour
     private const float BarBottomMargin = 56f;
 
     private float holdTimer;
+
+    public bool reset = false; //No hace nada, solo sirve para los UnityTest
     private GUIStyle progressLabelStyle;
 
     // Reset static state when entering Play Mode with domain reload disabled
@@ -49,6 +51,7 @@ public class LevelRestart : MonoBehaviour
             {
                 holdTimer = 0f;
                 waitingForRelease = true;
+                reset = false;
                 RestartLevel();
             }
         }
@@ -73,6 +76,7 @@ public class LevelRestart : MonoBehaviour
         // Make sure a paused game cannot keep the new scene paused
         Time.timeScale = 1f;
         SceneManager.LoadScene(currentScene.buildIndex);
+        reset = true;
     }
 
     // Draw a small progress bar while R is held
