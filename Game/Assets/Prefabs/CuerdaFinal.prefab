@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3acabcf5c7d89c5c4baa3cdf8d992db6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::FinalRope
-  pullDist: 3
+  pullDist: 2
   slideSpeed: 3
 --- !u!1 &6508706787330122736
 GameObject:
