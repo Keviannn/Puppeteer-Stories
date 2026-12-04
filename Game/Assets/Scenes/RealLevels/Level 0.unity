@@ -306,6 +306,7 @@ MonoBehaviour:
   dragForce: 9.8
   minDistanceToMouse: 0.03
   dragMaterial: {fileID: 13400000, guid: 73241e242ad50738f8f05aa48fecd4f4, type: 2}
+  glowIntensity: 0.2
   isActiv: 0
 --- !u!1001 &147691973
 PrefabInstance:
@@ -1273,6 +1274,66 @@ PrefabInstance:
     - target: {fileID: 7246840234961020112, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
       propertyPath: m_TagString
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: gravity
+      value: 9.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: maxSpeed
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: jumpSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: isGrounded
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: maxFallSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: apexThreshold
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: maxJumpHeight
+      value: 3.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: airAcceleration
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: airDeceleration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: groundAcceleration
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: groundDeceleration
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: noFrictionMaterial
+      value: 
+      objectReference: {fileID: 13400000, guid: ce2f421a01bb84246b57756d8836b382, type: 2}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: apexGravityMultiplier
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: fallGravityMultiplier
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231600771594592059, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Game::Player2_5D
       objectReference: {fileID: 0}
     - target: {fileID: 8312488685353383444, guid: 3a6394cefcbda4c4886813c3a41a2862, type: 3}
       propertyPath: m_LocalPosition.x

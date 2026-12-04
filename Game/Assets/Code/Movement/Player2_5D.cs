@@ -5,25 +5,25 @@ using UnityEngine.InputSystem;
 public class Player2_5D : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float maxSpeed = 10f;
-    [SerializeField] private float groundAcceleration = 25f;
-    [SerializeField] private float groundDeceleration = 25f;
-    [SerializeField] private float airAcceleration = 10f;
+    [SerializeField] private float maxSpeed = 11f;
+    [SerializeField] private float groundAcceleration = 30f;
+    [SerializeField] private float groundDeceleration = 17f;
+    [SerializeField] private float airAcceleration = 25f;
     [SerializeField] private float airDeceleration = 0f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpSpeed = 13f;
-    [SerializeField] private float maxJumpHeight = 3f;
+    [SerializeField] private float jumpSpeed = 15f;
+    [SerializeField] private float maxJumpHeight = 3.85f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
     [SerializeField] private float coyoteTime = 0.15f;
     [SerializeField] private float jumpBufferTime = 0.25f;
 
     [Header("Gravity")]
-    [SerializeField] private float gravity = 12f;
-    [SerializeField] private float fallGravityMultiplier = 1.75f;
-    [SerializeField] private float maxFallSpeed = 20f;
+    [SerializeField] private float gravity = 9.8f;
+    [SerializeField] private float fallGravityMultiplier = 1.8f;
+    [SerializeField] private float maxFallSpeed = 30f;
     [SerializeField] private float apexThreshold = 2f;
-    [SerializeField] private float apexGravityMultiplier = 2f;
+    [SerializeField] private float apexGravityMultiplier = 2.5f;
 
 
     [Header("Ground")]
