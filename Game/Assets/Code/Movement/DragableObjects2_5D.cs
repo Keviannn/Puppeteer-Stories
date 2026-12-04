@@ -16,13 +16,16 @@ public class DragableObjects2_5D : MonoBehaviour
     public float dragForce = 15.0f; // Fuerza del arrastre
     public float minDistanceToMouse = 0.03f; // Minima distancia para detectar el movimieto
     public PhysicsMaterial dragMaterial; // Material usado por los objetos cuando se arrastran
+    public float glowIntensity = 0.2f;
 
     float time;
     Camera cam; // Camara usada para calcular pos del mouse
     public bool isActiv = false; // true si se esta arrastrando algo 
     Rigidbody rb;
     Collider coll;
-    PhysicsMaterial oldMaterial;
+    PhysicsMaterial oldPMaterial;
+    Material oldMaterial;
+    Rigidbody lastRb = null;
 
     void Start()
     {
@@ -41,7 +44,7 @@ public class DragableObjects2_5D : MonoBehaviour
 	// Detección del input del ratón
         if(rb != null && Mouse.current.leftButton.isPressed){
 		if(!isActiv){
-			oldMaterial = coll.material;
+			oldPMaterial = coll.material;
 			coll.material = dragMaterial;
 			isActiv = true;
 
@@ -53,7 +56,7 @@ public class DragableObjects2_5D : MonoBehaviour
 		time = time - Time.deltaTime;
 	} else if (isActiv) {
 		isActiv = false;
-		coll.material = oldMaterial;
+		coll.material = oldPMaterial;
 		rb = null;
 	}
     }
@@ -103,17 +106,30 @@ public class DragableObjects2_5D : MonoBehaviour
     // Devuelve el rigidbody del objeto que tiene encima el raton si tiene la tag "Drag"
     public Rigidbody GetObject(){
         Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            Rigidbody rb = hit.collider.GetComponent<Rigidbody>();
+	Material mat;
+	Color aux;
 
-            if (rb != null && hit.collider.tag == "Drag")
-            {
-		coll = hit.collider;
-                return rb;
-            }
-        }
-        return null;
+	if(lastRb != null){
+		mat = lastRb.gameObject.GetComponent<Renderer>().material;
+		aux = mat.GetColor("_EmissionColor");
+		aux.a = 0;
+		lastRb.gameObject.GetComponent<Renderer>().material.SetColor("_EmissionColor", aux * 0);
+	}
+	if (Physics.Raycast(ray, out RaycastHit hit))
+	{
+		Rigidbody rb = hit.collider.GetComponent<Rigidbody>();
+		if (rb != null && hit.collider.tag == "Drag")
+		{
+			// activa el brillo en el objeto
+			mat = rb.gameObject.GetComponent<Renderer>().material;
+			aux = mat.GetColor("_Color");
+			rb.gameObject.GetComponent<Renderer>().material.SetColor("_EmissionColor", aux * glowIntensity);
+			coll = hit.collider;
+			lastRb = rb;
+			return rb;
+		}
+	}
+	return null;
     }
 
 }
