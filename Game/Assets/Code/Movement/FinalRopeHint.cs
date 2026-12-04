@@ -3,9 +3,10 @@ using UnityEngine.InputSystem;
 
 public class FinalRopeHint : MonoBehaviour
 {
-    public float tiempoEspera = 2f;
+    public float tiempoEsperaInicial = 1.5f;
+    public float tiempoEspera = 0.5f;
     public float distanciaBajada = 0.4f;
-    public float velocidad = 1f;
+    public float velocidad = 1.5f;
     public Color colorPista = new Color(0.5f, 0f, 1f); // Morado
     public Renderer rend;
 
@@ -15,6 +16,7 @@ public class FinalRopeHint : MonoBehaviour
     bool attached = false;
     bool bajando = false;
     bool subiendo = false;
+    bool firstTime = true;
 
     float timer = 0f;
     float yInicial;
@@ -31,9 +33,9 @@ public class FinalRopeHint : MonoBehaviour
     void OnTriggerStay(Collider obj)
     {
         if (attached)
-         return;
+            return;
         if (!obj.CompareTag("Player")) 
-        return;
+            return;
 
         playerRb = obj.attachedRigidbody;
         attached = true;
@@ -42,7 +44,7 @@ public class FinalRopeHint : MonoBehaviour
     void Update()
     {
         if (!attached) 
-        return;
+            return;
 
         // Resetear tiempo si tira de la cuerda
         if (Mouse.current.leftButton.isPressed)
@@ -60,8 +62,15 @@ public class FinalRopeHint : MonoBehaviour
             rend.material.color = colorOriginal;
             timer += Time.deltaTime;
 
-            if (timer >= tiempoEspera)
+            if (firstTime && timer >= tiempoEsperaInicial)
             {
+                timer = 0f;
+                yInicial = transform.position.y;
+                bajando = true;
+                firstTime = false;
+            }
+
+            if (!firstTime && timer >= tiempoEspera) {
                 timer = 0f;
                 yInicial = transform.position.y;
                 bajando = true;
