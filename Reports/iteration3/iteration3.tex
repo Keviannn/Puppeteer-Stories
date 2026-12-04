@@ -85,20 +85,27 @@ Mover al personaje con el teclado y mover elementos del entorno con el ratón pa
 %---------------------------------------------------------------------
 \section{Game Loop}
 %TODO: añadir descripción e imagen
-
+\includegraphics[width=0.9\textwidth]{../figures/Core.png}\\[1.5cm] 
 %---------------------------------------------------------------------
 \section{Diseño de Niveles}
 Los tres primeros niveles son espacios cómodos sin amenazas.
-%TODO: añadir imagenes ppx curro
 
 \begin{itemize}
     \item \textbf{Nivel 0}: Este nivel existe como introducción a las mecanicas del juego, donde se presenta una skillgate (se debe mover tanto la caja, como saltar sosteniendo el espacio para poder finalizar el nivel). 
 
+\includegraphics[width=0.9\textwidth]{../figures/lvl1.png}\\[1.5cm] 
+
     \item \textbf{Nivel 1}: Este nivel introduce un nuevo objeto, la puerta y el boton, de manera similar al anterior plantea un skillgate al no poder pasarse sin utilizar esta mecánica. También construye encima de la solución del primer puzle, al requerirse esta como parte del puzle. 
+
+\includegraphics[width=0.9\textwidth]{../figures/lvl2.png}\\[1.5cm] 
 
     \item \textbf{Nivel 2}: Este nivel es el ultimo nivel introductorio, este nivel introduce una última nueva mécanica, la cual son plataformas que se mueven solo en un espacio fijo, la solución principal es apilar ambas cajas pero se debería poder llegar al final de otras formas como subir solo una caja a la plataforma y saltar desde allí.
 
+\includegraphics[width=0.9\textwidth]{../figures/lvl3.png}\\[1.5cm] 
+
     \item \textbf{Nivel 3}: Este nivel inicialmente se planteó para ser un nivel prospectivo donde se pusiesen a prueba todo lo que se había introducido en los anteriores niveles, pero no se ha conseguido, al final a resultado en otro nivel cómodo donde existe la posibilidad de tener que reiniciar el nivel si no se tiene cuidado con las cajas.
+
+\includegraphics[width=0.9\textwidth]{../figures/lvl4.png}\\[1.5cm] 
 \end{itemize}
 
 %---------------------------------------------------------------------
@@ -125,7 +132,7 @@ Los tres primeros niveles son espacios cómodos sin amenazas.
 
 %---------------------------------------------------------------------
 \subsection{Kanban}
-\includegraphics[width=0.9\textwidth]{../figures/kanban2}\\[1.5cm] 
+\includegraphics[width=0.9\textwidth]{../figures/kanban3}\\[1.5cm] 
 %TODO: actualizar kanban a ultima version
 
 %---------------------------------------------------------------------
@@ -134,6 +141,7 @@ Los tres primeros niveles son espacios cómodos sin amenazas.
 Con el objetivo de comprobar el correcto funcionamiento de los srcipts, se han implementado los siguientes test:
 
 %TODO: revisar si hay que actualizar tests
+\subsection{Iteración2}
 \begin{itemize}
     \item ShouldCreatePlayer(): Detecta si el jugador ha sido creado correctamente.
     \item PlatformShouldMove(): Detecta si una plataforma si inicia con velocidad
@@ -152,7 +160,49 @@ Con el objetivo de comprobar el correcto funcionamiento de los srcipts, se han i
 Todos los test han pasado todos correctamente.
 
 El equipo de calidad ha encontrado algunos bugs durante el desarrollo de esta iteración. Entre ellos pueden estar uno en el que el jugador se quedaba pegado a la pared, uno en el que el jugador atravesaba ciertos objetos, y otro en el que al rotar un objeto 180º dejaba de funcionar correctamente. Todos estos bugs han sido corregidos antes de la entrega. También, se han señalado posibles mejoras, como la del movimiento que aun no se siente del todo cómodo o el arrastrar objetos se siente demasiado pesado.
+\subsection{Iteración3}
+A la iteración 3 se le han añadido los siquientes test
+\begin{itemize}
+\item ShouldAttach(): Comprueba que el jugador se quede pegado en la cuerda cuando la toca
+\item ShouldFinishLevel(): Comprueba que el nivel termina una vez la cuerda se baja
+\item ShouldNotMovePlatformRight(): Comprueba que una plataforma que solo pueda cambiar en el eje y no cambie en el eje x
+\item ShouldMovePlatformUp(): Comprueba que una plataforma que solo pueda cambiar en el eje y detecte correctamente el click y suba si se arrastra
+\item ShouldNotMovePlatformDown(): Comprueba que una plataforma que solo pueda cambiar en el eje y no pueda ir más abajo del límite establecido
+\item ShouldMovePlatformDown(): Comprueba que una plataforma que solo pueda cambiar en el eje y detecte correctamente el click y baje si se arrastra
+\item ShouldReset(): Comprueba que si se mantiene pulsada la tecla 'r' durante más de 1 segundo se reinicia el nivel
+\item ShouldNotReset(): Comprueba que si se mantiene pulsada la tecla 'r' durante menos de 1 segundo no se reinicia el nivel
+\item ShouldDropWhenClick(): Comprueba que cuando un objeto que debe caer si se le hace click al hacerlo este gana gravedad
+\item ShouldNotDrop():  Comprueba que cuando un objeto que debe caer si no se le hace click al hacerlo este no tiene gravedad
+\end{itemize}
+Se encontraron nuevos errores en el desarrollo que no se han arreglado para la entrega como que si el jugador se pone debajo de una plataforma y esta le aplasta puede atravesar el suelo, o como que se pueden arrastrar a la vez tanto una plataforma y un cubo. Los errores que si se arreglaron fueron pequeños errores en los nuevos objetos, como las puertas abriendo incorrectamente y los botones no bajando a nivel de suelo. 
 
+\subsection{User Testing}
+
+Datos en \url{https://docs.google.com/forms/d/11etNC_tvaVnrzUNRjPv2VOWB7G_Bo57HdzNRnk7BTdU/preview}
+
+\subsubsection{Perfil de los usuarios}
+En la parte de datos personales respondieron 9 personas (todas entre 18 y 24 años), de las cuales el 77,8\% eran hombres y el 22,2\% mujeres. Algo bastante importante es que casi todos tienen costumbre de jugar a juegos, más de la mitad (55,6\%) dijo tener mucha experiencia en videojuegos, un 22,2\% bastante y el resto moderada. 
+
+\subsubsection{Experiencia de usuario}
+En general, a los usuarios les ha gustado el juego bastante. A un 66,6\% le pareció bastante o muy divertido, casi un 60\% lo disfrutó mucho y el 66,7\% no se aburrió en ningún momento. Sin embargo, el punto flojo ha sido la dificultad, el 75\% completó los objetivos rápido y el 66,6\% sintió que se le daba bien, pero a nadie le pareció difícil. Tampoco se consiguió mucha inmersión ni sensación de exploración, ya que el 75\% de jugadores no perdieron la noción del tiempo y un 66,7\% sintió que apenas podía explorar. Por otro lado, la frustración fue muy baja, aunque sí hubo un par de personas (entre un 8,3\% y un 16,7\%) que se llegaron a molestar bastante, principalmente por los bugs y los bloqueos en ciertos niveles. 
+
+\subsubsection{Mecánicas Principales}
+
+El movimiento del personaje fue de lo más criticado. Varios usuarios comentaron que va demasiado lento, que cuesta cambiar de dirección por la inercia y que apenas se controla en el aire. Con el salto pasó algo parecido, se siente un poco bajo y lento, y además nadie se dio cuenta de primeras de que manteniendo pulsada la tecla se salta más alto. 
+
+Por otro lado, la mecánica de mover objetos con el ratón gustó bastante y les pareció original, aunque señalaron que tarda un poco en responder y que a veces resulta raro poder agarrar varias cosas a la vez. También echaron en falta más señales visuales para saber qué objetos se pueden mover o ver en qué dirección se desplazan las plataformas. Por último, la meta generó algo de confusión al principio, ya que no quedaba claro que había que tirar hacia abajo de la cuerda para pasarse el nivel. 
+
+\subsubsection{Cambios como respuesta}
+
+Para mitigar algunos de los problemas resaltados se decidieron implementar los siguientes cambios:  
+
+\begin{itemize}
+\item Un brillo a las cajas que se pueden arrastrar cuando estas encima de ellas o las tienes seleccionadas 
+
+\item Una pequeña animación a la cuerda donde cambia de color y se mueve hacia abajo para indicar que hacer con ella 
+
+\item Cambios al sistema de movimiento para hacerlo más rapido y en general mejorar la sensación 
+  \end{itemize}
 %---------------------------------------------------------------------
 \section{Documentación de Scripts y Repositorio}
 \textbf{Scripts:}
@@ -166,6 +216,21 @@ El equipo de calidad ha encontrado algunos bugs durante el desarrollo de esta it
     \item \texttt{FallDownWhenClick.cs}: activa la gravedad de un bloque al hacer clic sobre él.
     \item \texttt{Fusion.cs}: prototipo que une temporalmente un objeto arrastrado con el jugador mediante un \texttt{FixedJoint}.
     \item \texttt{NewTestScript.cs}: pruebas automatizadas de movimiento, salto, plataformas y arrastre.
+\item \texttt{Timer.cs}: es un temporizador (no está en uso).
+    \item \texttt{PausarJuego.cs}: abre y cierra el menú de pausa al pulsar la tecla \texttt{P}. Cuenta con los siguientes métodos auxiliares:
+    \begin{itemize}
+        \item \texttt{ReanudarYPausar}: alterna el estado del menú de pausa (invocado desde la tecla \texttt{P}, el botón de pausa o el botón de continuar).
+        \item \texttt{Cerrar}: cierra la aplicación al pulsar el botón correspondiente en el menú.
+        \item \texttt{Reiniciar}: reinicia el nivel actual al pulsar el botón de reinicio.
+    \end{itemize}
+    \item \texttt{DragUpDownButtons.cs}: permite arrastrar un objeto verticalmente (eje Y) al hacer clic sobre él utilizando movimientos directos (\texttt{MovePosition}) para mantener la compatibilidad con cuerpos cinemáticos.
+    \item \texttt{PushDownButtons.cs}: contabiliza los objetos que entran en su \texttt{Collider}; activa un booleano de pulsación cuando hay al menos un objeto encima y lo desactiva cuando el contador vuelve a cero.
+    \item \texttt{Doors.cs}: rota la puerta 90 grados en el eje X desde su bisagra cuando detecta activo el booleano de \texttt{PushDownButtons}, y la devuelve a su posición original cuando pasa a falso.
+    \item \texttt{Key.cs}: al entrar en contacto con el jugador, incrementa en uno su contador de llaves y destruye la llave.
+    \item \texttt{LockedDoor.cs}: si el jugador se acerca disponiendo de al menos una llave, consume una unidad del contador y destruye la puerta tras un breve retardo.
+    \item \texttt{ReturnPlataforma.cs}: devuelve una plataforma a su posición original tras transcurrir un tiempo configurable (3 segundos por defecto) sin ser arrastrada.
+    \item \texttt{FinalRope.cs}: Cuando el jugador entre en contacto con ella se queda pegado y desde ese momento se puede arrastrar hacia abajo para terminar el nivel.
+ \item \texttt{FinalRopeHint.cs}: Da pistas al jugador para que sepa que tiene que tirar hacia abajo de la cuerda, haciendo que brille y movimientos pequeños hacia abajo y hacia arriba.
 \end{itemize}
 
 \textbf{Estructura del Proyecto:}
@@ -219,7 +284,7 @@ proyecto-final/
 
     \item Fernando: En los scripts DragDrawers.cs y FollowHandle.cs. También para establecer los limites de movimiento del jugador y para que el jugador conserve el movimiento en el salto si no se hace ningun input. En los scripts de Key, LockedKey se uso para arreglar un bug que tenia, se uso para ver como poder hacer el giro de las puertas de Doors y a la hora de hacer PushDownButton y en DragUpDownPlatforms se uso para cambiar el sistema de movimiento de las plataformas. 
 
-    \item David Sierra: Gemini, en los test en busca del problema sobre porqué no se detectaban los input al ejecutarlos. 
+    \item David Sierra: Gemini, en los test en busca de guía sobre por qué no se solucionaban los problemas al añadir el nuevo componente de render a los objetos creado. Al solucionar este problema, también se usó para conocer por qué si se ejecutaban dos veces de seguidas los test estos fallaban y en el proceso se detectó un error y se hizo la corrección al test ShouldMove().
 \end{itemize}
 
 %---------------------------------------------------------------------
@@ -227,6 +292,7 @@ proyecto-final/
 \begin{itemize}
     \item iteration1.pdf: Versión 1 del GDD. Contiene: Propuesta e historia, género y referencias, jugadores objetivo, motivadores, mecánica principal, storyboard, y organización (roles y kanban). 
     \item iteration2.pdf: Versión 2 del GDD. Se mejoran los apartados de jugadores objetivos y mecánica principal. Se añade: Quality Assessment, Documentación de Scripts y Repositorio (Scripts y Estructura del proyecto), Documentación de IA Generativa, y Versiones GDD
+  \item iteration3.pdf: Versión 3 del GDD. Se añade al apartado de QA lo recogido en la iteración tres. Se añade el core game loop junto al diseño de niveles con un total de 4 niveles.Se actualiza la documentación de Scripts y Repositorio (Scripts y Estructura del proyecto), Documentación de IA Generativa, y Versiones GDD. También se cambian los roles.
 \end{itemize}
 
 \end{document}
