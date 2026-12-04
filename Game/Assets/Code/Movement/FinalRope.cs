@@ -10,7 +10,7 @@ public class FinalRope : MonoBehaviour
     Camera cam;
     Rigidbody playerRb;
     Player2_5D playerScript;
-    bool attached = false;
+    public bool attached = false;
     float lowestY; //El punto y donde finaliza el nivel
     
     

@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
+using UnityEngine.SceneManagement;
 
 public class NewTestScript
 {
@@ -486,27 +487,137 @@ public class NewTestScript
         var raton = InputSystem.AddDevice<Mouse>();
         raton.MakeCurrent();
 
-        //Ponemos el cursor encima y clickamos
-        var estado = new MouseState().WithButton(MouseButton.Left, true);
-        estado.position = new Vector2(pixel.x, pixel.y);
+        // Ponemos el cursor encima y pulsamos el botón izquierdo
+        var estadoInicial = new MouseState
+        {
+            position = new Vector2(pixel.x, pixel.y),
+            delta = Vector2.zero
+        }.WithButton(MouseButton.Left, true);
 
-        InputSystem.QueueStateEvent(raton, estado);
-
-        //Frames para que se procese la petición de click
+        InputSystem.QueueStateEvent(raton, estadoInicial);
         yield return null;
-        yield return null;
+        yield return new WaitForFixedUpdate();
 
-        //Movemos el cursor a la derecha
-        estado.position = new Vector2(pixel.x + 5000f, pixel.y);
-        InputSystem.QueueStateEvent(raton, estado);
+        // Movemos el cursor a la derecha manteniendo el botón pulsado
+        int pasos = 10;
+        float desplazamientoTotal = 500f;
+        float pasoX = desplazamientoTotal / pasos;
 
-        //Ejecutamos durante dos segundos
-        yield return new WaitForSeconds(2f);
+        for (int i = 1; i <= pasos; i++)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x + pasoX * i, pixel.y),
+                delta = new Vector2(pasoX, 0f)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
 
         InputSystem.RemoveDevice(raton);
-
+        
         //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
         Assert.Greater(obj.transform.position.x, posInicial.x);
+
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldAttach()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+
+        //Creamos el objeto que llevará el script para que se puedan arrastrar los objetos
+        GameObject dragable = new GameObject();
+        DragableObjects2_5D drag = dragable.AddComponent<DragableObjects2_5D>();
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        obj.transform.position = new Vector3(0, 0, 0);
+        var objCol = obj.AddComponent<CapsuleCollider>();
+        obj.AddComponent<Rigidbody>();
+        objCol.isTrigger = true;
+        FinalRope cuerda = obj.AddComponent<FinalRope>();
+        obj.tag = "Finish";
+
+        GameObject per = new GameObject();
+        per.transform.position = new Vector3(0, 0, 0);
+        per.AddComponent<CapsuleCollider>();
+        per.AddComponent<Rigidbody>();
+        Player2_5D player = per.AddComponent<Player2_5D>();
+        per.tag = "Player";
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        Assert.IsTrue(cuerda.attached);
+        
+    }
+
+    [UnityTest]
+    public IEnumerator ShouldFinishLevel()
+    {
+
+        //Creamos la camara
+        GameObject camara = new GameObject();
+        Camera cam = camara.AddComponent<Camera>();
+        camara.transform.position = new Vector3(0, 0, -10);
+        camara.tag = "MainCamera";
+
+        //Creamos el objeto que llevará el script para que se puedan arrastrar los objetos
+        GameObject dragable = new GameObject();
+        DragableObjects2_5D drag = dragable.AddComponent<DragableObjects2_5D>();
+
+        //Creamos el objeto a arrastrar
+        GameObject obj = new GameObject();
+        obj.transform.position = new Vector3(0, 0, 0);
+        var objCol = obj.AddComponent<CapsuleCollider>();
+        obj.AddComponent<Rigidbody>();
+        objCol.isTrigger = true;
+        FinalRope cuerda = obj.AddComponent<FinalRope>();
+        obj.tag = "Finish";
+
+        GameObject per = new GameObject();
+        per.transform.position = new Vector3(0, 0, 0);
+        per.AddComponent<CapsuleCollider>();
+        per.AddComponent<Rigidbody>();
+        Player2_5D player = per.AddComponent<Player2_5D>();
+        per.tag = "Player";
+
+        yield return null; //Frame para que se inicialicen los componentes
+
+        if (cuerda.attached != true)
+        {
+            Assert.AreEqual(cuerda.attached, true);
+        }
+
+        //Guardamos posición donde está el objeto
+        Vector3 pixel = cam.WorldToScreenPoint(obj.transform.position);
+
+        var raton = InputSystem.AddDevice<Mouse>();
+        raton.MakeCurrent();
+
+        while (cuerda.attached)
+        {
+            var estadoArrastre = new MouseState
+            {
+                position = new Vector2(pixel.x, pixel.y - 300f),
+                delta = new Vector2(0f, -5f)
+            }.WithButton(MouseButton.Left, true);
+
+            InputSystem.QueueStateEvent(raton, estadoArrastre);
+            yield return null;
+        }
+
+        InputSystem.RemoveDevice(raton);
+        //Si la posición ahora es mayor que la original, entonces el objeto se ha movido.
+        Assert.IsFalse(cuerda.attached);
 
     }
 
