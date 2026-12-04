@@ -1,0 +1,236 @@
+\documentclass[12pt,twoside,letterpaper]{article}
+\setlength{\footskip}{1.5cm}
+
+\newcommand{\reporttitle}{Fundamentos de Videojuegos}
+\newcommand{\reportauthorOne}{Jose Luis Prado Sierra }
+\newcommand{\cidOne}{220070}
+\newcommand{\reportauthorTwo}{Juan Francisco Aranda Rodríguez }
+\newcommand{\cidTwo}{240259}
+\newcommand{\reportauthorThree}{Javier Sánchez Valentín }
+\newcommand{\cidThree}{240167}
+\newcommand{\reportauthorFour}{David Sobrino Rodríguez }
+\newcommand{\cidFour}{240022}
+\newcommand{\reportauthorFive}{David Sierra Lanaquera }
+\newcommand{\cidFive}{240248}
+\newcommand{\reportauthorSix}{Fernando Santana Riñón}
+\newcommand{\cidSix}{240251}
+\newcommand{\reporttype}{Coursework}
+
+% include files that load packages and define macros
+\input{../includes/includes} % various packages needed for maths etc.
+\input{../includes/notation} % short-hand notation and macros
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\raggedbottom
+\begin{document}
+% front page
+\input{titlepage}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%% Table of Content
+%If a table of content is needed, simply uncomment the following lines
+%\tableofcontents
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% Main document %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------------------------------
+\section{Propuesta e historia}
+
+Puppeteer Stories es un videojuego en el que eres un titiritero que controla una marioneta y a la vez interaccionas con el entorno (un escenario con diversos props) para pasar niveles de tipo puzle y plataforma, en cada uno finalizando la escena (cerrando el telon con la cuerda). 
+
+El \textbf{jugador} es un títere que crea sus pequeñas historias y las presenta frente a un público, por lo que el control de la marioneta y el estado del entorno dependen ambos de él. El publico reaccionará a algunas acciones del jugador, como pasarse el nivel, resetear o cada cierto tiempo. 
+
+El personaje principal es la \textbf{marioneta}, que controla el jugador. 
+
+Existe la posibilidad de que haya diferentes enemigos como en \textbf{Little Nightmares} que la marioneta tenga que evitar o distraer para llegar a su objetivo. 
+
+%---------------------------------------------------------------------
+\section{Género y referencias}
+
+El juego es una mezcla de los géneros plataformas y puzle.
+
+Mezcla inspiraciones de:
+\begin{itemize}
+    \item Little Nightmares.
+    \item It Takes Two.
+    \item Little Big Planet.
+    \item Cut The Rope.
+\end{itemize}
+
+%---------------------------------------------------------------------
+\section{Jugadores objetivo}
+
+El juego, al ser un juego de puzles con elementos de plataformas, está enfocado a un público general donde se pueda divertir gente de diversas edades, aunque este requiere un poco de familiaridad con el uso de un teclado y raton para jugar juegos. El tono y temático del juego es apta para todos los públcos y no se tocan temas sensibles. 
+
+%---------------------------------------------------------------------
+\section{Motivadores}
+
+El objetivo del juego es pasarse los distintos niveles terminando cada escena. 
+
+Resolver los puzles presentará al jugador nuevos desafíos que lo motiven a seguir jugando. 
+
+Para que el jugador no se atasque por problemas del juego podrá facilmente resetear el nivel, en los puzzles cortos esto no supondrá una gran perdida de tiempo. Para los niveles más largos también habrá checkpoints con el objetivo de que al jugador no se le haga repetitivo si muere o tiene que repetir varias veces. 
+
+%---------------------------------------------------------------------
+\section{Mecánica principal}
+
+Mover al personaje con el teclado y mover elementos del entorno con el ratón para resolver diversos obstáculos y puzles dentro de cada nivel. Se moverán elementos del entorno como cajas o cajones, arrastrándolos por un camino para usarlos de plataforma, permitiendo al jugador acceder a zonas que previamente no podía.
+
+%---------------------------------------------------------------------
+\section{Storyboard}
+\includegraphics[width=0.9\textwidth]{../figures/storyboard}\\[1.5cm] 
+
+%---------------------------------------------------------------------
+\section{Game Loop}
+%TODO: añadir descripción e imagen
+
+%---------------------------------------------------------------------
+\section{Diseño de Niveles}
+Los tres primeros niveles son espacios cómodos sin amenazas.
+%TODO: añadir imagenes ppx curro
+
+\begin{itemize}
+    \item \textbf{Nivel 0}: Este nivel existe como introducción a las mecanicas del juego, donde se presenta una skillgate (se debe mover tanto la caja, como saltar sosteniendo el espacio para poder finalizar el nivel). 
+
+    \item \textbf{Nivel 1}: Este nivel introduce un nuevo objeto, la puerta y el boton, de manera similar al anterior plantea un skillgate al no poder pasarse sin utilizar esta mecánica. También construye encima de la solución del primer puzle, al requerirse esta como parte del puzle. 
+
+    \item \textbf{Nivel 2}: Este nivel es el ultimo nivel introductorio, este nivel introduce una última nueva mécanica, la cual son plataformas que se mueven solo en un espacio fijo, la solución principal es apilar ambas cajas pero se debería poder llegar al final de otras formas como subir solo una caja a la plataforma y saltar desde allí.
+
+    \item \textbf{Nivel 3}: Este nivel inicialmente se planteó para ser un nivel prospectivo donde se pusiesen a prueba todo lo que se había introducido en los anteriores niveles, pero no se ha conseguido, al final a resultado en otro nivel cómodo donde existe la posibilidad de tener que reiniciar el nivel si no se tiene cuidado con las cajas.
+\end{itemize}
+
+%---------------------------------------------------------------------
+\section{Organización}
+
+%---------------------------------------------------------------------
+\subsection{Roles}
+\begin{itemize}
+\item \textbf{Team Lead:} Encargado de coordinar la planificación, establece fechas, asigna tareas, supervisa el proyecto y toma la decisión final en caso de duda o conflicto.
+\item \textbf{Designer:} Encargado de diseñar las mecánicas, niveles, y escenarios.
+\item \textbf{Developer:} Encargado de programar y hacer que funcione lo diseñado por los Designer.
+\item \textbf{QA:} Encargado de probar el producto en busca de fallos ya sean de código, experiencia, calidad,etc. Además de hacer UnitTest.
+\item \textbf{Document Controller:} Organiza y mantiene actualizada toda la documentación.
+\end{itemize}
+
+\begin{itemize} 
+    \item Jose Luis Prado: Document Controller y Developer 
+    \item Juan Francisco Aranda: Team Lead y Designer 
+    \item Javier Sánchez: Developer y Designer 
+    \item David Sobrino: QA y Developer 
+    \item David Sierra: Document Controller y QA 
+    \item Fernando Santana: Developer 
+\end{itemize} 
+
+%---------------------------------------------------------------------
+\subsection{Kanban}
+\includegraphics[width=0.9\textwidth]{../figures/kanban2}\\[1.5cm] 
+%TODO: actualizar kanban a ultima version
+
+%---------------------------------------------------------------------
+\section{Quality Assessment}
+
+Con el objetivo de comprobar el correcto funcionamiento de los srcipts, se han implementado los siguientes test:
+
+%TODO: revisar si hay que actualizar tests
+\begin{itemize}
+    \item ShouldCreatePlayer(): Detecta si el jugador ha sido creado correctamente.
+    \item PlatformShouldMove(): Detecta si una plataforma si inicia con velocidad
+    \item PlatformShouldBound():  Detecta si una plataforma cambia su dirección al llegar a un límite
+    \item GetObject\_Dragable(): Comprueba que la función GetObject en DragableObjects2\_5D funcione
+    \item ShouldMoveRight(): Comprueba que el jugador detecta el input correctamente y se mueve a la derecha
+    \item ShouldMoveLeft(): Comprueba que el jugador detecta el input correctamente y se mueve a la izquierda
+    \item ShouldDetectClick(): Comprueba que un objeto detecta el click encima suya
+    \item ShouldJump(): Comprueba que el jugador detecta el input correctamente y salta
+    \item ShouldNotPassMaxJump(): Detecta si el jugador sobrepasa el límite de altura en un salto
+    \item ShouldNotPassAirMaxTimeInJump(): Detecta que el jugador no pase un tiempo máximo en el aire después de un salto
+    \item ShouldNotPassMaxSpeed(): Detecta que no se sobrepase el límite de velocidad establecido
+    \item ShouldMoveObject(): Comprueba que al hacer click en un objeto y mover el cursor este se mueva
+\end{itemize}
+
+Todos los test han pasado todos correctamente.
+
+El equipo de calidad ha encontrado algunos bugs durante el desarrollo de esta iteración. Entre ellos pueden estar uno en el que el jugador se quedaba pegado a la pared, uno en el que el jugador atravesaba ciertos objetos, y otro en el que al rotar un objeto 180º dejaba de funcionar correctamente. Todos estos bugs han sido corregidos antes de la entrega. También, se han señalado posibles mejoras, como la del movimiento que aun no se siente del todo cómodo o el arrastrar objetos se siente demasiado pesado.
+
+%---------------------------------------------------------------------
+\section{Documentación de Scripts y Repositorio}
+\textbf{Scripts:}
+%TODO: ampliar scripts con el estado actual (la estructura ya está al día)
+\begin{itemize}
+    \item \texttt{Player2\_5D.cs}: controla el movimiento del jugador, el salto, su gravedad y la detección del suelo.
+    \item \texttt{MovingPlatform.cs}: mueve una plataforma en el eje Z que cambia de dirección al llegar a los límites.
+    \item \texttt{DragableObjects2\_5D.cs}: permite arrastrar con el ratón objetos con tag \texttt{Drag}.
+    \item \texttt{DragDrawers.cs}: arrastra objetos con tag \texttt{Drawer} mediante un muelle y limita su recorrido en X.
+    \item \texttt{FollowHandle.cs}: hace que el cajón siga al handle manteniendo su desfase inicial.
+    \item \texttt{FallDownWhenClick.cs}: activa la gravedad de un bloque al hacer clic sobre él.
+    \item \texttt{Fusion.cs}: prototipo que une temporalmente un objeto arrastrado con el jugador mediante un \texttt{FixedJoint}.
+    \item \texttt{NewTestScript.cs}: pruebas automatizadas de movimiento, salto, plataformas y arrastre.
+\end{itemize}
+
+\textbf{Estructura del Proyecto:}
+\begin{verbatim}
+proyecto-final/
+|-- Build/
+|   |-- iteracion2/            # build de la iteración 2
+|   `-- iteracion3/            # build de la iteración 3
+|-- Game/
+|   `-- Assets/
+|       |-- Code/
+|       |   |-- Button/        # Doors, PushDownButton
+|       |   |-- Lock and key/  # Key, LockedBlock
+|       |   |-- Menu/          # PausarJuego, Timer
+|       |   `-- Movement/      # Player2_5D, MovingPlatform,
+|       |                      # DragableObjects2_5D, DragDrawers,
+|       |                      # DragUpDownPlatforms, FollowHandle,
+|       |                      # FallDownWhenClick, Fusion, ReturnPlatform,
+|       |                      # FinalRope, FinalRopeHint, LevelRestart,
+|       |                      # Game.asmdef
+|       |-- Materials/         # Arrastrable, Buttons, Color Hielo,
+|       |                      # LocksOrKeys, UpDownMaterial, Victoria (.mat);
+|       |                      # Drag, DragNoActivo, Resbaladizo (.physicMaterial)
+|       |-- Prefabs/           # Player, MovingPlatform, UpDownPlatform,
+|       |                      # RailUpDown, Button, Door, Key, LockedBlock,
+|       |                      # CuerdaFinal, Draggable, Handle, Drawer,
+|       |                      # DrawerBox, FinishedDrawer,
+|       |                      # FallWhenClickBlock, Canvas
+|       |-- Scenes/
+|       |   |-- GameLab/       # GameLab2.5D.unity
+|       |   |-- RealLevels/    # Level 0.unity - Level 3.unity
+|       |   `-- TestLevels/    # TestLevel1.unity, New Mechanics Test.unity
+|       |-- Settings/          # configuración URP
+|       |-- Sprites/           # Pausa.png
+|       `-- Tests/             # NewTestScript.cs, Tests.asmdef
+|-- Lab/                       # proyecto Unity de pruebas
+`-- Reports/
+    |-- iteration1/
+    |-- iteration2/
+    `-- iteration3/            # informe de esta iteración
+\end{verbatim}
+
+%---------------------------------------------------------------------
+\section{Documentación de IA Generativa}
+\begin{itemize}
+    \item Jose Luis: DeepSeek v4.1 Flash 1017 para ayudar con el botón de reset. Todo lo que ha generado ha sido revisado línea a línea, comentado a mano y ajustado a la necesidad real del juego, eliminando código innecesario o demasiado específico.
+
+    \item Juan Francisco: DeepSeek Chat para la implementación inicial del movimiento del personaje, contrastando con información de tutoriales de Reddit en r/unity, tomando diferentes trozos de código poco a poco. En la iteración 3, use Claude para averiguar en que sección del código implementar los cambios de escena. 
+
+    \item David Sobrino: En el script fusion para arreglar problemas de que los joint. Se hacian lejos del objeto con el cual se tenia que hacer joint. 
+
+    \item Fernando: En los scripts DragDrawers.cs y FollowHandle.cs. También para establecer los limites de movimiento del jugador y para que el jugador conserve el movimiento en el salto si no se hace ningun input. En los scripts de Key, LockedKey se uso para arreglar un bug que tenia, se uso para ver como poder hacer el giro de las puertas de Doors y a la hora de hacer PushDownButton y en DragUpDownPlatforms se uso para cambiar el sistema de movimiento de las plataformas. 
+
+    \item David Sierra: Gemini, en los test en busca del problema sobre porqué no se detectaban los input al ejecutarlos. 
+\end{itemize}
+
+%---------------------------------------------------------------------
+\section{Versiones GDD}
+\begin{itemize}
+    \item iteration1.pdf: Versión 1 del GDD. Contiene: Propuesta e historia, género y referencias, jugadores objetivo, motivadores, mecánica principal, storyboard, y organización (roles y kanban). 
+    \item iteration2.pdf: Versión 2 del GDD. Se mejoran los apartados de jugadores objetivos y mecánica principal. Se añade: Quality Assessment, Documentación de Scripts y Repositorio (Scripts y Estructura del proyecto), Documentación de IA Generativa, y Versiones GDD
+\end{itemize}
+
+\end{document}
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
