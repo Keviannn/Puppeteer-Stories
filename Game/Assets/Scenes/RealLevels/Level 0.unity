@@ -1436,6 +1436,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!1 &1651607758 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1473473784124496586, guid: eb97a4e30d7f6794a9ea926cfd1254a3, type: 3}
+  m_PrefabInstance: {fileID: 1710102385}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1651607764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651607758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e28131bc3257743a20dcd315d54d00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::FinalRopeHint
+  tiempoEspera: 2
+  distanciaBajada: 0.4
+  velocidad: 1
+  colorPista: {r: 0.5, g: 0, b: 1, a: 1}
+  rend: {fileID: 0}
 --- !u!1001 &1710102385
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1507,7 +1529,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1473473784124496586, guid: eb97a4e30d7f6794a9ea926cfd1254a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1651607764}
   m_SourcePrefab: {fileID: 100100000, guid: eb97a4e30d7f6794a9ea926cfd1254a3, type: 3}
 --- !u!1 &1830128446
 GameObject:
