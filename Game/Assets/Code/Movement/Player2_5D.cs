@@ -5,23 +5,24 @@ using UnityEngine.InputSystem;
 public class Player2_5D : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float maxSpeed = 6f;
-    [SerializeField] private float groundAcceleration = 17.5f;
+    [SerializeField] private float maxSpeed = 10f;
+    [SerializeField] private float groundAcceleration = 25f;
     [SerializeField] private float groundDeceleration = 25f;
-    [SerializeField] private float airAcceleration = 8f;
+    [SerializeField] private float airAcceleration = 10f;
     [SerializeField] private float airDeceleration = 0f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpSpeed = 7.75f;
+    [SerializeField] private float jumpSpeed = 13f;
+    [SerializeField] private float maxJumpHeight = 3f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
     [SerializeField] private float coyoteTime = 0.15f;
     [SerializeField] private float jumpBufferTime = 0.25f;
 
     [Header("Gravity")]
     [SerializeField] private float gravity = 12f;
-    [SerializeField] private float fallGravityMultiplier = 1.5f;
-    [SerializeField] private float maxFallSpeed = 75f;
-    [SerializeField] private float apexThreshold = 2.5f;
+    [SerializeField] private float fallGravityMultiplier = 1.75f;
+    [SerializeField] private float maxFallSpeed = 20f;
+    [SerializeField] private float apexThreshold = 2f;
     [SerializeField] private float apexGravityMultiplier = 2f;
 
 
@@ -41,6 +42,10 @@ public class Player2_5D : MonoBehaviour
     private float coyoteTimer;
     private float jumpBufferTimer;
     private bool jumpCutRequested;
+
+    private float jumpStartY;
+    private float jumpGravity;
+    private bool jumpInProgress;
 
     private void Start()
     {
@@ -166,6 +171,13 @@ public class Player2_5D : MonoBehaviour
         groundedTimer = 0f;
         isGrounded = false;
 
+        // Store the starting height so the jump can be capped
+        jumpStartY = rb.position.y;
+        jumpInProgress = true;
+
+        // Calculate the gravity needed to stop exactly at the maximum height
+        jumpGravity = jumpSpeed * jumpSpeed / (2f * Mathf.Max(maxJumpHeight, 0.01f));
+
         // Set vertical speed
         Vector3 velocity = rb.linearVelocity;
         velocity.y = jumpSpeed;
@@ -174,8 +186,11 @@ public class Player2_5D : MonoBehaviour
 
     private void ApplyGravity()
     {
+        // While jumping up, decelerate smoothly until reaching the maximum height
+        if (jumpInProgress && rb.linearVelocity.y > 0f)
+            rb.AddForce(Vector3.up * -jumpGravity, ForceMode.Acceleration);
         // More gravity at the highest point of the jump, a bit more falling and less jumping
-        if (Math.Abs(rb.linearVelocity.y) < apexThreshold && !isGrounded)
+        else if (Math.Abs(rb.linearVelocity.y) < apexThreshold && !isGrounded)
             rb.AddForce(Vector3.up * -gravity * apexGravityMultiplier, ForceMode.Acceleration);
         else if (rb.linearVelocity.y < 0f)
             rb.AddForce(Vector3.up * -gravity * fallGravityMultiplier, ForceMode.Acceleration);
