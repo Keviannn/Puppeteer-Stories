@@ -1611,9 +1611,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e28131bc3257743a20dcd315d54d00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::FinalRopeHint
-  tiempoEspera: 2
+  tiempoEsperaInicial: 1.5
+  tiempoEspera: 0.5
   distanciaBajada: 0.4
-  velocidad: 1
+  velocidad: 1.5
   colorPista: {r: 0.5, g: 0, b: 1, a: 1}
   rend: {fileID: 0}
 --- !u!1001 &1710102385
