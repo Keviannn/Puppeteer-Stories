@@ -90,8 +90,9 @@ public class FinalRope : MonoBehaviour
         {
             SceneManager.LoadScene("Level 3");
             Debug.Log("Nivel 2 terminado, pasa al Nivel 3");
-        }
-        
-
+        } else if(sceneName  == "Level 3"){
+            SceneManager.LoadScene("Fin");
+            Debug.Log("Nivel 3 terminado, pasa al Nivel Fin");
+	}
     }
 }
