@@ -868,6 +868,58 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 501210969718432323, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 501210969718432323, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321320625804720853, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321320625804720853, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321320625804720853, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1649537076025716369, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1649537076025716369, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1649537076025716369, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029319147578449145, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029319147578449145, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3671248331388141569, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3671248331388141569, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3671248331388141569, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5060082338811032644, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -950,6 +1002,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5461557917522037065, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6716656330067598147, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6716656330067598147, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8133370047164099546, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8133370047164099546, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8133370047164099546, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8982284205501636201, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8982284205501636201, guid: 44ba407409468e449a26dce7f69575c2, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
