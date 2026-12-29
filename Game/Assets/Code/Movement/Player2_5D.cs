@@ -32,6 +32,10 @@ public class Player2_5D : MonoBehaviour
     [Header("Physics Material")]
     [SerializeField] private PhysicsMaterial noFrictionMaterial;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip jumpAudio;
+    [SerializeField] private AudioSource audioSource;
+
     private Rigidbody rb;
     private CapsuleCollider capsule;
 
@@ -63,6 +67,13 @@ public class Player2_5D : MonoBehaviour
 
         // Custom gravity
         rb.useGravity = false;
+
+	// Manages audio from the player character
+	if(audioSource == null){
+		Debug.Log("Error, player doesn't have an attached audio source");
+	} else {
+		audioSource.clip = jumpAudio;
+	}
     }
 
     // Handle user input
@@ -164,6 +175,9 @@ public class Player2_5D : MonoBehaviour
         // If theres no buffer nor coyote timer, player can't jump
         if (jumpBufferTimer <= 0f || coyoteTimer <= 0f)
             return;
+
+	// Play audioclip for jump
+	audioSource.Play();
 
         // Set variables for on air status
         jumpBufferTimer = 0f;
