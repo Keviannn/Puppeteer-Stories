@@ -25,7 +25,7 @@ public class Doors : MonoBehaviour
         }
         else{
             if(boton1.Activado || boton2.Activado){
-                objetivo = angulo;
+		objetivo = angulo;
             }
             else{
                 objetivo = 0f;

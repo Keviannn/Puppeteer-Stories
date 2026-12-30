@@ -13,7 +13,7 @@ public class DragableObjects2_5D : MonoBehaviour
 {
 
     public float inputBuffer = 0.1f; // tiempo hasta que se pare de arrastrar
-    public float dragForce = 15.0f; // Fuerza del arrastre
+    public float dragForce = 9.8f; // Fuerza del arrastre
     public float minDistanceToMouse = 0.03f; // Minima distancia para detectar el movimieto
     public PhysicsMaterial dragMaterial; // Material usado por los objetos cuando se arrastran
     public float glowIntensity = 0.2f;
