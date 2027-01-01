@@ -2274,7 +2274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fff24777b2a99c7d958b2a1bc9e76d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UpDownPlatformProperties
-  max: 10
+  max: 11
   min: 4.45
 --- !u!114 &1238283401 stripped
 MonoBehaviour:
@@ -3064,8 +3064,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fff24777b2a99c7d958b2a1bc9e76d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UpDownPlatformProperties
-  max: 10
-  min: 0
+  max: 8.5
+  min: -1.55
 --- !u!1001 &1972590129
 PrefabInstance:
   m_ObjectHideFlags: 0
